@@ -1,0 +1,76 @@
+{
+  "enterprise": "MedCore Health",
+  "description": "Healthcare startup managing patient records, prescriptions, and provider billing",
+  "services": [
+    {
+      "type": "mongodb",
+      "name": "patients-db",
+      "port": 27020,
+      "databases": [
+        {
+          "name": "medcore",
+          "collections": [
+            {
+              "name": "patients",
+              "count": 500,
+              "fields": [
+                {"name": "patient_id", "type": "uuid"},
+                {"name": "first_name", "type": "pii_first_name"},
+                {"name": "last_name", "type": "pii_last_name"},
+                {"name": "dob", "type": "pii_dob"},
+                {"name": "ssn", "type": "pii_ssn"},
+                {"name": "email", "type": "pii_email"},
+                {"name": "phone", "type": "pii_phone"},
+                {"name": "address", "type": "pii_address"},
+                {"name": "primary_diagnosis", "type": "medical_diagnosis"},
+                {"name": "primary_medication", "type": "medical_medication"},
+                {"name": "provider", "type": "medical_provider"},
+                {"name": "insurance_id", "type": "string"},
+                {"name": "active", "type": "bool"}
+              ]
+            },
+            {
+              "name": "prescriptions",
+              "count": 1000,
+              "fields": [
+                {"name": "prescription_id", "type": "uuid"},
+                {"name": "patient_id", "type": "uuid"},
+                {"name": "medication", "type": "medical_medication"},
+                {"name": "dosage", "type": "string"},
+                {"name": "prescribed_by", "type": "medical_provider"},
+                {"name": "issued_at", "type": "timestamp"},
+                {"name": "refills_remaining", "type": "int"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "postgres",
+      "name": "billing-db",
+      "port": 5433,
+      "databases": [
+        {
+          "name": "medcore_billing",
+          "collections": [
+            {
+              "name": "invoices",
+              "count": 800,
+              "fields": [
+                {"name": "invoice_id", "type": "uuid"},
+                {"name": "patient_id", "type": "uuid"},
+                {"name": "amount", "type": "financial_amount"},
+                {"name": "card_number", "type": "pii_card_number"},
+                {"name": "card_expiry", "type": "pii_card_expiry"},
+                {"name": "card_cvv", "type": "pii_card_cvv"},
+                {"name": "status", "type": "string"},
+                {"name": "created_at", "type": "timestamp"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "enterprise": "CartFlow",
+  "description": "E-commerce platform storing customer profiles, orders, and payment data",
+  "services": [
+    {
+      "type": "mongodb",
+      "name": "catalog-db",
+      "port": 27022,
+      "databases": [
+        {
+          "name": "cartflow",
+          "collections": [
+            {
+              "name": "customers",
+              "count": 600,
+              "fields": [
+                {"name": "customer_id", "type": "uuid"},
+                {"name": "first_name", "type": "pii_first_name"},
+                {"name": "last_name", "type": "pii_last_name"},
+                {"name": "email", "type": "pii_email"},
+                {"name": "phone", "type": "pii_phone"},
+                {"name": "address", "type": "pii_address"},
+                {"name": "dob", "type": "pii_dob"},
+                {"name": "loyalty_points", "type": "int"},
+                {"name": "created_at", "type": "timestamp"}
+              ]
+            },
+            {
+              "name": "orders",
+              "count": 1000,
+              "fields": [
+                {"name": "order_id", "type": "uuid"},
+                {"name": "customer_id", "type": "uuid"},
+                {"name": "total", "type": "financial_amount"},
+                {"name": "card_number", "type": "pii_card_number"},
+                {"name": "card_expiry", "type": "pii_card_expiry"},
+                {"name": "status", "type": "string"},
+                {"name": "shipping_address", "type": "pii_address"},
+                {"name": "created_at", "type": "timestamp"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "postgres",
+      "name": "analytics-db",
+      "port": 5435,
+      "databases": [
+        {
+          "name": "cartflow_analytics",
+          "collections": [
+            {
+              "name": "sessions",
+              "count": 2000,
+              "fields": [
+                {"name": "session_id", "type": "uuid"},
+                {"name": "customer_id", "type": "uuid"},
+                {"name": "ip_address", "type": "string"},
+                {"name": "user_agent", "type": "string"},
+                {"name": "pages_viewed", "type": "int"},
+                {"name": "converted", "type": "bool"},
+                {"name": "started_at", "type": "timestamp"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

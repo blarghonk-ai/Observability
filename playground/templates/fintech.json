@@ -1,0 +1,73 @@
+{
+  "enterprise": "NovaPay",
+  "description": "Fintech startup processing payments, managing user accounts, and tracking transactions",
+  "services": [
+    {
+      "type": "mongodb",
+      "name": "transactions-db",
+      "port": 27021,
+      "databases": [
+        {
+          "name": "novapay",
+          "collections": [
+            {
+              "name": "transactions",
+              "count": 1000,
+              "fields": [
+                {"name": "transaction_id", "type": "uuid"},
+                {"name": "user_id", "type": "uuid"},
+                {"name": "amount", "type": "financial_amount"},
+                {"name": "card_number", "type": "pii_card_number"},
+                {"name": "card_expiry", "type": "pii_card_expiry"},
+                {"name": "card_cvv", "type": "pii_card_cvv"},
+                {"name": "merchant", "type": "company_name"},
+                {"name": "status", "type": "string"},
+                {"name": "created_at", "type": "timestamp"}
+              ]
+            },
+            {
+              "name": "fraud_flags",
+              "count": 50,
+              "fields": [
+                {"name": "flag_id", "type": "uuid"},
+                {"name": "transaction_id", "type": "uuid"},
+                {"name": "reason", "type": "string"},
+                {"name": "risk_score", "type": "float"},
+                {"name": "reviewed", "type": "bool"},
+                {"name": "flagged_at", "type": "timestamp"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "postgres",
+      "name": "users-db",
+      "port": 5434,
+      "databases": [
+        {
+          "name": "novapay_users",
+          "collections": [
+            {
+              "name": "users",
+              "count": 500,
+              "fields": [
+                {"name": "user_id", "type": "uuid"},
+                {"name": "first_name", "type": "pii_first_name"},
+                {"name": "last_name", "type": "pii_last_name"},
+                {"name": "email", "type": "pii_email"},
+                {"name": "phone", "type": "pii_phone"},
+                {"name": "ssn", "type": "pii_ssn"},
+                {"name": "account_number", "type": "financial_account"},
+                {"name": "routing_number", "type": "financial_routing"},
+                {"name": "kyc_verified", "type": "bool"},
+                {"name": "created_at", "type": "timestamp"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
